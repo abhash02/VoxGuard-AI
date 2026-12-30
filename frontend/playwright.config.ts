@@ -20,7 +20,12 @@ export default defineConfig({
     command:
       ".venv\\Scripts\\python.exe -m uvicorn backend.app.main:app --port 8031",
     url: "http://127.0.0.1:8031/api/health",
-    env: { VOX_DB: "tmp/e2e.sqlite" },
+    env: {
+      VOX_DB:
+        process.env.VOX_GALLERY === "1"
+          ? `tmp/gallery-${process.pid}.sqlite`
+          : "tmp/e2e.sqlite",
+    },
     timeout: 120000,
   },
 });
