@@ -1,0 +1,112 @@
+{
+  "version": "6b57a7b3dd",
+  "models": {
+    "forest": {
+      "curve": [
+        7.53776221353105,
+        -4.089709530559731
+      ],
+      "threshold": 0.6137490506928951,
+      "margin": 0.1,
+      "validation": {
+        "Accuracy": 1.0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.0,
+        "Coverage": 0.9583333333333334,
+        "SelectiveAccuracy": 1.0,
+        "BalancedAccuracy": 1.0,
+        "ROC_AUC": 1.0,
+        "EER": 0.0
+      }
+    },
+    "svm": {
+      "curve": [
+        4.995016184003994,
+        -0.30046118819649065
+      ],
+      "threshold": 0.4609050813620946,
+      "margin": 0.1,
+      "validation": {
+        "Accuracy": 0.9583333333333334,
+        "Precision": 0.9333333333333333,
+        "Recall": 1.0,
+        "F1": 0.9655172413793104,
+        "FPR": 0.1,
+        "FNR": 0.0,
+        "Coverage": 0.9166666666666666,
+        "SelectiveAccuracy": 0.9545454545454546,
+        "BalancedAccuracy": 0.95,
+        "ROC_AUC": 0.9857142857142858,
+        "EER": 0.1
+      }
+    },
+    "logistic": {
+      "curve": [
+        4.708450321284501,
+        -2.501987864115032
+      ],
+      "threshold": 0.7885310644212006,
+      "margin": 0.1,
+      "validation": {
+        "Accuracy": 0.9583333333333334,
+        "Precision": 1.0,
+        "Recall": 0.9285714285714286,
+        "F1": 0.9629629629629629,
+        "FPR": 0.0,
+        "FNR": 0.07142857142857142,
+        "Coverage": 0.7916666666666666,
+        "SelectiveAccuracy": 0.9473684210526315,
+        "BalancedAccuracy": 0.9642857142857143,
+        "ROC_AUC": 0.9928571428571429,
+        "EER": 0.07142857142857134
+      }
+    },
+    "cnn": {
+      "curve": [
+        1.2297128914612945,
+        -0.510050971028151
+      ],
+      "threshold": 0.5237718557582798,
+      "margin": 0.1,
+      "validation": {
+        "Accuracy": 0.75,
+        "Precision": 0.7857142857142857,
+        "Recall": 0.7857142857142857,
+        "F1": 0.7857142857142857,
+        "FPR": 0.3,
+        "FNR": 0.21428571428571427,
+        "Coverage": 0.0,
+        "SelectiveAccuracy": null,
+        "BalancedAccuracy": 0.7428571428571429,
+        "ROC_AUC": 0.7142857142857143,
+        "EER": 0.3
+      }
+    },
+    "ensemble": {
+      "weights": {
+        "forest": 0.021213373219225826,
+        "svm": 0.9787866267807728,
+        "logistic": 6.600622826091751e-16,
+        "cnn": 7.24247051220317e-16
+      },
+      "threshold": 0.4680347251988318,
+      "margin": 0.1,
+      "validation": {
+        "Accuracy": 0.9583333333333334,
+        "Precision": 0.9333333333333333,
+        "Recall": 1.0,
+        "F1": 0.9655172413793104,
+        "FPR": 0.1,
+        "FNR": 0.0,
+        "Coverage": 0.9166666666666666,
+        "SelectiveAccuracy": 0.9545454545454546,
+        "BalancedAccuracy": 0.95,
+        "ROC_AUC": 0.9857142857142858,
+        "EER": 0.1
+      }
+    }
+  }
+}

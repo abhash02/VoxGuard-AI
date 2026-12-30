@@ -1,0 +1,293 @@
+import asyncio
+import base64
+import csv
+import io
+import json
+import logging
+import os
+from collections import Counter
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sqlalchemy import JSON, Column, MetaData, String, Table, create_engine, delete, select
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+load_dotenv()
+from ml.audio import LIMIT, MAX_BYTES, InvalidAudio
+from ml.detector import FAKE, POOR, REAL, UNKNOWN, engine
+
+from .report import report
+from .service import analyze
+
+db = create_engine("sqlite:///" + os.getenv("VOX_DB", "voxguard.sqlite"))
+metadata = MetaData()
+records = Table(
+    "analyses",
+    metadata,
+    Column("id", String, primary_key=True),
+    Column("created", String, index=True),
+    Column("summary", JSON),
+    Column("detail", JSON),
+)
+logging.basicConfig(level=logging.INFO)
+
+
+class Status(BaseModel):
+    name: str
+    version: str
+    available: bool
+    calibrated: bool
+    message: str
+    threshold: float
+    margin: float
+
+
+class Summary(BaseModel):
+    id: str
+    created: str
+    filename: str
+    duration: float
+    prediction: str
+    score: float | None
+    model: Status
+    elapsed: float
+    size: int
+    rate: int
+    channels: int
+
+
+class Result(Summary):
+    quality: dict
+    segments: list[dict]
+    visual: dict
+    sensitivity: dict | None
+    pdf: str | None = None
+
+
+@asynccontextmanager
+async def lifespan(app):
+    metadata.create_all(db)
+    app.state.slot = asyncio.Lock()
+    await asyncio.to_thread(engine.load)
+    yield
+    db.dispose()
+
+
+app = FastAPI(title="VoxGuard AI", version="1.0", lifespan=lifespan)
+origins = os.getenv("VOX_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173").split(",")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
+)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+
+
+@app.middleware("http")
+async def limits(request: Request, call_next):
+    if request.method in ("POST", "DELETE"):
+        origin = request.headers.get("origin")
+        if origin and origin not in origins + [str(request.base_url).rstrip("/")]:
+            return JSONResponse({"detail": "Untrusted origin"}, 403)
+    if request.method == "POST":
+        size = request.headers.get("content-length", "")
+        count = 2 if request.url.path == "/api/compare" else 1
+        if (
+            not size.isdigit()
+            or int(size) > count * MAX_BYTES + 65536
+            or "transfer-encoding" in request.headers
+        ):
+            return JSONResponse({"detail": "Missing or excessive upload size."}, 413)
+        if request.app.state.slot.locked():
+            return JSONResponse({"detail": "Another analysis is running. Retry shortly."}, 429)
+        async with request.app.state.slot:
+            return await call_next(request)
+    return await call_next(request)
+
+
+@app.exception_handler(InvalidAudio)
+async def invalid(_, exc):
+    return JSONResponse({"detail": str(exc)}, 422)
+
+
+@app.exception_handler(Exception)
+async def failure(_, exc):
+    logging.error("Request failed (%s)", type(exc).__name__)
+    return JSONResponse(
+        {"detail": "Processing failed. Check server dependencies or try another recording."}, 500
+    )
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "max_bytes": MAX_BYTES, "max_seconds": LIMIT}
+
+
+@app.get("/api/model/status")
+def status() -> Status:
+    return engine.status()
+
+
+@app.get("/api/models")
+def models() -> list[Status]:
+    return [engine.status()]
+
+
+def process(files, save, explain):
+    results = []
+    for f in files:
+        try:
+            data = f.file.read(MAX_BYTES + 1)
+        finally:
+            f.file.close()
+        if len(data) > MAX_BYTES:
+            raise HTTPException(413, "File too large")
+        results.append(analyze(f.filename or "", data, explain))
+    if save:
+        with db.begin() as conn:
+            conn.execute(
+                records.insert(),
+                [
+                    dict(
+                        id=r["id"],
+                        created=r["created"],
+                        summary=Summary(**r).model_dump(),
+                        detail=r,
+                    )
+                    for r in results
+                ],
+            )
+    else:
+        for r in results:
+            r["pdf"] = base64.b64encode(report(r)).decode()
+    return results
+
+
+@app.post("/api/analyze")
+def detect(file: UploadFile, save: bool = True, explain: bool = True) -> Result:
+    return process([file], save, explain)[0]
+
+
+@app.post("/api/compare")
+def compare(
+    file: UploadFile, other: UploadFile, save: bool = True, explain: bool = True
+) -> list[Result]:
+    return process([file, other], save, explain)
+
+
+@app.get("/api/history")
+def history() -> list[Summary]:
+    with db.connect() as conn:
+        return conn.scalars(select(records.c.summary).order_by(records.c.created.desc())).all()
+
+
+@app.get("/api/history/{key}")
+def detail(key: str) -> Result:
+    with db.connect() as conn:
+        row = conn.scalar(select(records.c.detail).where(records.c.id == key))
+    if not row:
+        raise HTTPException(404, "Analysis not found")
+    return row
+
+
+@app.delete("/api/history/{key}")
+def remove(key: str):
+    with db.begin() as conn:
+        return {"deleted": conn.execute(delete(records).where(records.c.id == key)).rowcount}
+
+
+@app.delete("/api/history")
+def clear(confirm: bool = False):
+    if not confirm:
+        raise HTTPException(400, "Confirmation required")
+    with db.begin() as conn:
+        return {"deleted": conn.execute(delete(records)).rowcount}
+
+
+@app.get("/api/report/{key}")
+def pdf(key: str):
+    d = detail(key)
+    return Response(
+        report(d),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="VoxGuard-{d["id"]}.pdf"'},
+    )
+
+
+@app.get("/api/export/csv")
+def export():
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "ID",
+            "UTC",
+            "File",
+            "Result",
+            "AI score",
+            "Duration",
+            "Model",
+            "Version",
+            "Processing seconds",
+        ]
+    )
+    for d in history():
+        name = d["filename"]
+        if name.lstrip().startswith(("=", "+", "-", "@")):
+            name = "'" + name
+        writer.writerow(
+            [
+                d["id"],
+                d["created"],
+                name,
+                d["prediction"],
+                d["score"],
+                d["duration"],
+                d["model"]["name"],
+                d["model"]["version"],
+                d["elapsed"],
+            ]
+        )
+    return Response(
+        buf.getvalue().encode("utf-8-sig"),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=VoxGuard.csv"},
+    )
+
+
+@app.get("/api/statistics")
+def statistics():
+    rows = history()
+    counts = Counter(r["prediction"] for r in rows)
+    dates = Counter(r["created"][:10] for r in rows)
+    today = datetime.now(timezone.utc).date()
+    activity = [str(today - timedelta(days=i)) for i in reversed(range(7))]
+    return dict(
+        total=len(rows),
+        counts={k: counts[k] for k in (REAL, FAKE, UNKNOWN, POOR)},
+        activity=[dict(date=k, count=dates[k]) for k in activity],
+        recent=rows[:5],
+    )
+
+
+@app.get("/api/metrics")
+def metrics():
+    return [
+        json.loads(p.read_text(encoding="utf8"))
+        for p in sorted(
+            Path("reports").glob("*/metrics.json"),
+            key=lambda p: (p.parent.name != "pilot", p.parent.name),
+        )
+    ]
+
+
+if Path("frontend/dist/index.html").exists():
+    app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="ui")

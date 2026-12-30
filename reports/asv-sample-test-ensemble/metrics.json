@@ -1,0 +1,652 @@
+{
+  "n": 64,
+  "threshold": 0.4680347251988318,
+  "margin": 0.1,
+  "values": {
+    "Accuracy": 0.921875,
+    "Precision": 0.9655172413793104,
+    "Recall": 0.875,
+    "F1": 0.9180327868852459,
+    "FPR": 0.03125,
+    "FNR": 0.125,
+    "Coverage": 0.9375,
+    "SelectiveAccuracy": 0.9333333333333333,
+    "BalancedAccuracy": 0.921875,
+    "ROC_AUC": 0.9384765625,
+    "EER": 0.09375
+  },
+  "matrix": [
+    [
+      31,
+      1
+    ],
+    [
+      4,
+      28
+    ]
+  ],
+  "curves": {
+    "ROC": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.03125
+      },
+      {
+        "x": 0.0,
+        "y": 0.875
+      },
+      {
+        "x": 0.09375,
+        "y": 0.875
+      },
+      {
+        "x": 0.09375,
+        "y": 0.90625
+      },
+      {
+        "x": 0.21875,
+        "y": 0.90625
+      },
+      {
+        "x": 0.21875,
+        "y": 0.9375
+      },
+      {
+        "x": 0.78125,
+        "y": 0.9375
+      },
+      {
+        "x": 0.78125,
+        "y": 0.96875
+      },
+      {
+        "x": 0.875,
+        "y": 0.96875
+      },
+      {
+        "x": 0.875,
+        "y": 1.0
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "Precision\u2013recall": [
+      {
+        "x": 1.0,
+        "y": 0.5
+      },
+      {
+        "x": 1.0,
+        "y": 0.50794
+      },
+      {
+        "x": 1.0,
+        "y": 0.51613
+      },
+      {
+        "x": 1.0,
+        "y": 0.52459
+      },
+      {
+        "x": 1.0,
+        "y": 0.53333
+      },
+      {
+        "x": 0.96875,
+        "y": 0.52542
+      },
+      {
+        "x": 0.96875,
+        "y": 0.53448
+      },
+      {
+        "x": 0.96875,
+        "y": 0.54386
+      },
+      {
+        "x": 0.96875,
+        "y": 0.55357
+      },
+      {
+        "x": 0.9375,
+        "y": 0.54545
+      },
+      {
+        "x": 0.9375,
+        "y": 0.55556
+      },
+      {
+        "x": 0.9375,
+        "y": 0.56604
+      },
+      {
+        "x": 0.9375,
+        "y": 0.57692
+      },
+      {
+        "x": 0.9375,
+        "y": 0.58824
+      },
+      {
+        "x": 0.9375,
+        "y": 0.6
+      },
+      {
+        "x": 0.9375,
+        "y": 0.61224
+      },
+      {
+        "x": 0.9375,
+        "y": 0.625
+      },
+      {
+        "x": 0.9375,
+        "y": 0.6383
+      },
+      {
+        "x": 0.9375,
+        "y": 0.65217
+      },
+      {
+        "x": 0.9375,
+        "y": 0.66667
+      },
+      {
+        "x": 0.9375,
+        "y": 0.68182
+      },
+      {
+        "x": 0.9375,
+        "y": 0.69767
+      },
+      {
+        "x": 0.9375,
+        "y": 0.71429
+      },
+      {
+        "x": 0.9375,
+        "y": 0.73171
+      },
+      {
+        "x": 0.9375,
+        "y": 0.75
+      },
+      {
+        "x": 0.9375,
+        "y": 0.76923
+      },
+      {
+        "x": 0.9375,
+        "y": 0.78947
+      },
+      {
+        "x": 0.9375,
+        "y": 0.81081
+      },
+      {
+        "x": 0.90625,
+        "y": 0.80556
+      },
+      {
+        "x": 0.90625,
+        "y": 0.82857
+      },
+      {
+        "x": 0.90625,
+        "y": 0.85294
+      },
+      {
+        "x": 0.90625,
+        "y": 0.87879
+      },
+      {
+        "x": 0.90625,
+        "y": 0.90625
+      },
+      {
+        "x": 0.875,
+        "y": 0.90323
+      },
+      {
+        "x": 0.875,
+        "y": 0.93333
+      },
+      {
+        "x": 0.875,
+        "y": 0.96552
+      },
+      {
+        "x": 0.875,
+        "y": 1.0
+      },
+      {
+        "x": 0.84375,
+        "y": 1.0
+      },
+      {
+        "x": 0.8125,
+        "y": 1.0
+      },
+      {
+        "x": 0.78125,
+        "y": 1.0
+      },
+      {
+        "x": 0.75,
+        "y": 1.0
+      },
+      {
+        "x": 0.71875,
+        "y": 1.0
+      },
+      {
+        "x": 0.6875,
+        "y": 1.0
+      },
+      {
+        "x": 0.65625,
+        "y": 1.0
+      },
+      {
+        "x": 0.625,
+        "y": 1.0
+      },
+      {
+        "x": 0.59375,
+        "y": 1.0
+      },
+      {
+        "x": 0.5625,
+        "y": 1.0
+      },
+      {
+        "x": 0.53125,
+        "y": 1.0
+      },
+      {
+        "x": 0.5,
+        "y": 1.0
+      },
+      {
+        "x": 0.46875,
+        "y": 1.0
+      },
+      {
+        "x": 0.4375,
+        "y": 1.0
+      },
+      {
+        "x": 0.40625,
+        "y": 1.0
+      },
+      {
+        "x": 0.375,
+        "y": 1.0
+      },
+      {
+        "x": 0.34375,
+        "y": 1.0
+      },
+      {
+        "x": 0.3125,
+        "y": 1.0
+      },
+      {
+        "x": 0.28125,
+        "y": 1.0
+      },
+      {
+        "x": 0.25,
+        "y": 1.0
+      },
+      {
+        "x": 0.21875,
+        "y": 1.0
+      },
+      {
+        "x": 0.1875,
+        "y": 1.0
+      },
+      {
+        "x": 0.15625,
+        "y": 1.0
+      },
+      {
+        "x": 0.125,
+        "y": 1.0
+      },
+      {
+        "x": 0.09375,
+        "y": 1.0
+      },
+      {
+        "x": 0.0625,
+        "y": 1.0
+      },
+      {
+        "x": 0.03125,
+        "y": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "Calibration": [
+      {
+        "x": 0.03396,
+        "y": 0.1
+      },
+      {
+        "x": 0.14612,
+        "y": 0.0
+      },
+      {
+        "x": 0.23666,
+        "y": 0.33333
+      },
+      {
+        "x": 0.33884,
+        "y": 0.25
+      },
+      {
+        "x": 0.45227,
+        "y": 0.0
+      },
+      {
+        "x": 0.54787,
+        "y": 0.66667
+      },
+      {
+        "x": 0.66749,
+        "y": 1.0
+      },
+      {
+        "x": 0.72159,
+        "y": 1.0
+      },
+      {
+        "x": 0.87254,
+        "y": 1.0
+      },
+      {
+        "x": 0.93447,
+        "y": 1.0
+      }
+    ]
+  },
+  "title": "Held-out test \u00b7 ensemble",
+  "model": "ensemble 6b57a7b3dd",
+  "groups": {
+    "dataset / ASVspoof19LA sample": {
+      "n": 64,
+      "Accuracy": 0.921875,
+      "Precision": 0.9655172413793104,
+      "Recall": 0.875,
+      "F1": 0.9180327868852459,
+      "FPR": 0.03125,
+      "FNR": 0.125,
+      "Coverage": 0.9375,
+      "SelectiveAccuracy": 0.9333333333333333,
+      "BalancedAccuracy": 0.921875,
+      "ROC_AUC": 0.9384765625,
+      "EER": 0.09375
+    },
+    "language / English": {
+      "n": 64,
+      "Accuracy": 0.921875,
+      "Precision": 0.9655172413793104,
+      "Recall": 0.875,
+      "F1": 0.9180327868852459,
+      "FPR": 0.03125,
+      "FNR": 0.125,
+      "Coverage": 0.9375,
+      "SelectiveAccuracy": 0.9333333333333333,
+      "BalancedAccuracy": 0.921875,
+      "ROC_AUC": 0.9384765625,
+      "EER": 0.09375
+    },
+    "generator / -": {
+      "n": 32,
+      "Accuracy": 0.96875,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 0.03125,
+      "FNR": null,
+      "Coverage": 0.90625,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A07": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A08": {
+      "n": 5,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A09": {
+      "n": 4,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A11": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A12": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A13": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A14": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A15": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A16": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A17": {
+      "n": 2,
+      "Accuracy": 0.5,
+      "Precision": 1.0,
+      "Recall": 0.5,
+      "F1": 0.6666666666666666,
+      "FPR": null,
+      "FNR": 0.5,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5
+    },
+    "generator / A18": {
+      "n": 4,
+      "Accuracy": 0.25,
+      "Precision": 1.0,
+      "Recall": 0.25,
+      "F1": 0.4,
+      "FPR": null,
+      "FNR": 0.75,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.25
+    },
+    "generator / A19": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.5,
+      "SelectiveAccuracy": 1.0
+    },
+    "device / unknown": {
+      "n": 64,
+      "Accuracy": 0.921875,
+      "Precision": 0.9655172413793104,
+      "Recall": 0.875,
+      "F1": 0.9180327868852459,
+      "FPR": 0.03125,
+      "FNR": 0.125,
+      "Coverage": 0.9375,
+      "SelectiveAccuracy": 0.9333333333333333,
+      "BalancedAccuracy": 0.921875,
+      "ROC_AUC": 0.9384765625,
+      "EER": 0.09375
+    },
+    "condition / original": {
+      "n": 64,
+      "Accuracy": 0.921875,
+      "Precision": 0.9655172413793104,
+      "Recall": 0.875,
+      "F1": 0.9180327868852459,
+      "FPR": 0.03125,
+      "FNR": 0.125,
+      "Coverage": 0.9375,
+      "SelectiveAccuracy": 0.9333333333333333,
+      "BalancedAccuracy": 0.921875,
+      "ROC_AUC": 0.9384765625,
+      "EER": 0.09375
+    },
+    "length / medium": {
+      "n": 40,
+      "Accuracy": 0.9,
+      "Precision": 0.9444444444444444,
+      "Recall": 0.85,
+      "F1": 0.8947368421052632,
+      "FPR": 0.05,
+      "FNR": 0.15,
+      "Coverage": 0.95,
+      "SelectiveAccuracy": 0.9210526315789473,
+      "BalancedAccuracy": 0.8999999999999999,
+      "ROC_AUC": 0.9025000000000001,
+      "EER": 0.15
+    },
+    "length / short": {
+      "n": 24,
+      "Accuracy": 0.9583333333333334,
+      "Precision": 1.0,
+      "Recall": 0.9166666666666666,
+      "F1": 0.9565217391304348,
+      "FPR": 0.0,
+      "FNR": 0.08333333333333333,
+      "Coverage": 0.9166666666666666,
+      "SelectiveAccuracy": 0.9545454545454546,
+      "BalancedAccuracy": 0.9583333333333333,
+      "ROC_AUC": 0.9861111111111112,
+      "EER": 0.08333333333333338
+    },
+    "speaker_status / unseen": {
+      "n": 64,
+      "Accuracy": 0.921875,
+      "Precision": 0.9655172413793104,
+      "Recall": 0.875,
+      "F1": 0.9180327868852459,
+      "FPR": 0.03125,
+      "FNR": 0.125,
+      "Coverage": 0.9375,
+      "SelectiveAccuracy": 0.9333333333333333,
+      "BalancedAccuracy": 0.921875,
+      "ROC_AUC": 0.9384765625,
+      "EER": 0.09375
+    },
+    "generator_status / human": {
+      "n": 32,
+      "Accuracy": 0.96875,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 0.03125,
+      "FNR": null,
+      "Coverage": 0.90625,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator_status / unseen": {
+      "n": 32,
+      "Accuracy": 0.875,
+      "Precision": 1.0,
+      "Recall": 0.875,
+      "F1": 0.9333333333333333,
+      "FPR": null,
+      "FNR": 0.125,
+      "Coverage": 0.96875,
+      "SelectiveAccuracy": 0.8709677419354839
+    }
+  },
+  "note": "ASVspoof19LA sample \u00b7 0 excluded by quality checks. Window calibration and threshold fitted on validation data."
+}

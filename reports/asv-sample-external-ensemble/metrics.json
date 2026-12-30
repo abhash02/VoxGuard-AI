@@ -1,0 +1,370 @@
+{
+  "n": 28,
+  "threshold": 0.4680347251988318,
+  "margin": 0.1,
+  "values": {
+    "Accuracy": 0.5,
+    "Precision": 0.5,
+    "Recall": 1.0,
+    "F1": 0.6666666666666666,
+    "FPR": 1.0,
+    "FNR": 0.0,
+    "Coverage": 1.0,
+    "SelectiveAccuracy": 0.5,
+    "BalancedAccuracy": 0.5,
+    "ROC_AUC": 0.41326530612244894,
+    "EER": 0.5
+  },
+  "matrix": [
+    [
+      0,
+      14
+    ],
+    [
+      0,
+      14
+    ]
+  ],
+  "curves": {
+    "ROC": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.07143,
+        "y": 0.0
+      },
+      {
+        "x": 0.07143,
+        "y": 0.07143
+      },
+      {
+        "x": 0.35714,
+        "y": 0.07143
+      },
+      {
+        "x": 0.35714,
+        "y": 0.14286
+      },
+      {
+        "x": 0.5,
+        "y": 0.14286
+      },
+      {
+        "x": 0.5,
+        "y": 0.57143
+      },
+      {
+        "x": 0.57143,
+        "y": 0.57143
+      },
+      {
+        "x": 0.57143,
+        "y": 0.64286
+      },
+      {
+        "x": 0.64286,
+        "y": 0.64286
+      },
+      {
+        "x": 0.64286,
+        "y": 0.71429
+      },
+      {
+        "x": 0.78571,
+        "y": 0.71429
+      },
+      {
+        "x": 0.78571,
+        "y": 0.85714
+      },
+      {
+        "x": 1.0,
+        "y": 0.85714
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "Precision\u2013recall": [
+      {
+        "x": 1.0,
+        "y": 0.5
+      },
+      {
+        "x": 0.92857,
+        "y": 0.48148
+      },
+      {
+        "x": 0.85714,
+        "y": 0.46154
+      },
+      {
+        "x": 0.85714,
+        "y": 0.48
+      },
+      {
+        "x": 0.85714,
+        "y": 0.5
+      },
+      {
+        "x": 0.85714,
+        "y": 0.52174
+      },
+      {
+        "x": 0.78571,
+        "y": 0.5
+      },
+      {
+        "x": 0.71429,
+        "y": 0.47619
+      },
+      {
+        "x": 0.71429,
+        "y": 0.5
+      },
+      {
+        "x": 0.71429,
+        "y": 0.52632
+      },
+      {
+        "x": 0.64286,
+        "y": 0.5
+      },
+      {
+        "x": 0.64286,
+        "y": 0.52941
+      },
+      {
+        "x": 0.57143,
+        "y": 0.5
+      },
+      {
+        "x": 0.57143,
+        "y": 0.53333
+      },
+      {
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "x": 0.42857,
+        "y": 0.46154
+      },
+      {
+        "x": 0.35714,
+        "y": 0.41667
+      },
+      {
+        "x": 0.28571,
+        "y": 0.36364
+      },
+      {
+        "x": 0.21429,
+        "y": 0.3
+      },
+      {
+        "x": 0.14286,
+        "y": 0.22222
+      },
+      {
+        "x": 0.14286,
+        "y": 0.25
+      },
+      {
+        "x": 0.14286,
+        "y": 0.28571
+      },
+      {
+        "x": 0.07143,
+        "y": 0.16667
+      },
+      {
+        "x": 0.07143,
+        "y": 0.2
+      },
+      {
+        "x": 0.07143,
+        "y": 0.25
+      },
+      {
+        "x": 0.07143,
+        "y": 0.33333
+      },
+      {
+        "x": 0.07143,
+        "y": 0.5
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "Calibration": [
+      {
+        "x": 0.89294,
+        "y": 0.5
+      },
+      {
+        "x": 0.94067,
+        "y": 0.5
+      }
+    ]
+  },
+  "title": "Cross-dataset \u00b7 ensemble",
+  "model": "ensemble 6b57a7b3dd",
+  "groups": {
+    "dataset / In-the-Wild pilot": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "language / English": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "generator / unknown": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "device / unknown": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "condition / original": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "length / long": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "length / medium": {
+      "n": 16,
+      "Accuracy": 0.5625,
+      "Precision": 0.5625,
+      "Recall": 1.0,
+      "F1": 0.72,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5625,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.4444444444444445,
+      "EER": 0.5714285714285714
+    },
+    "length / short": {
+      "n": 11,
+      "Accuracy": 0.36363636363636365,
+      "Precision": 0.36363636363636365,
+      "Recall": 1.0,
+      "F1": 0.5333333333333333,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.36363636363636365,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.2857142857142857,
+      "EER": 0.49999999999999994
+    },
+    "speaker_status / unseen": {
+      "n": 28,
+      "Accuracy": 0.5,
+      "Precision": 0.5,
+      "Recall": 1.0,
+      "F1": 0.6666666666666666,
+      "FPR": 1.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.41326530612244894,
+      "EER": 0.5
+    },
+    "generator_status / human": {
+      "n": 14,
+      "Accuracy": 0.0,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 1.0,
+      "FNR": null,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.0
+    },
+    "generator_status / unknown": {
+      "n": 14,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    }
+  },
+  "note": "In-the-Wild pilot \u00b7 4 excluded by quality checks. Window calibration and threshold fitted on validation data."
+}

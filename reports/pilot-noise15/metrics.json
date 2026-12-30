@@ -1,0 +1,131 @@
+{
+  "n": 29,
+  "threshold": 0.5,
+  "margin": 0.15,
+  "values": {
+    "Accuracy": 0.4827586206896552,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "F1": 0.0,
+    "FPR": 0.0,
+    "FNR": 1.0,
+    "Coverage": 1.0,
+    "SelectiveAccuracy": 0.4827586206896552,
+    "BalancedAccuracy": 0.5,
+    "ROC_AUC": 0.31190476190476185,
+    "EER": 0.620253164556962
+  },
+  "matrix": [
+    [
+      14,
+      0
+    ],
+    [
+      15,
+      0
+    ]
+  ],
+  "curves": {
+    "ROC": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.07143,
+        "y": 0.0
+      },
+      {
+        "x": 0.21429,
+        "y": 0.0
+      },
+      {
+        "x": 0.42857,
+        "y": 0.06667
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "Precision\u2013recall": [
+      {
+        "x": 1.0,
+        "y": 0.51724
+      },
+      {
+        "x": 0.06667,
+        "y": 0.14286
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "Calibration": [
+      {
+        "x": 0.00147,
+        "y": 0.51724
+      }
+    ]
+  },
+  "title": "In-the-Wild \u00b7 exploratory pilot \u00b7 noise15",
+  "model": "Wav2Vec2 e4d9874b49",
+  "note": "Fixed seed 42 \u00b7 16 per class \u00b7 16 speakers sampled \u00b7 3 audio exclusions. Training overlap unknown. Uncalibrated, provisional threshold.",
+  "groups": {
+    "condition / noise15": {
+      "n": 29,
+      "Accuracy": 0.4827586206896552,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.4827586206896552,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.31190476190476185,
+      "EER": 0.620253164556962
+    },
+    "length / 3 seconds or longer": {
+      "n": 17,
+      "Accuracy": 0.4117647058823529,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.4117647058823529,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.17857142857142858,
+      "EER": 0.7590361445783133
+    },
+    "length / short": {
+      "n": 12,
+      "Accuracy": 0.5833333333333334,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "FPR": 0.0,
+      "FNR": 1.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 0.5833333333333334,
+      "BalancedAccuracy": 0.5,
+      "ROC_AUC": 0.4285714285714286,
+      "EER": 0.5384615384615385
+    }
+  }
+}

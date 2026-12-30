@@ -1,0 +1,664 @@
+{
+  "n": 64,
+  "threshold": 0.5237718557582798,
+  "margin": 0.1,
+  "values": {
+    "Accuracy": 0.75,
+    "Precision": 0.7352941176470589,
+    "Recall": 0.78125,
+    "F1": 0.7575757575757576,
+    "FPR": 0.28125,
+    "FNR": 0.21875,
+    "Coverage": 0.0,
+    "SelectiveAccuracy": null,
+    "BalancedAccuracy": 0.75,
+    "ROC_AUC": 0.8837890625,
+    "EER": 0.21875
+  },
+  "matrix": [
+    [
+      23,
+      9
+    ],
+    [
+      7,
+      25
+    ]
+  ],
+  "curves": {
+    "ROC": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.03125
+      },
+      {
+        "x": 0.0,
+        "y": 0.46875
+      },
+      {
+        "x": 0.03125,
+        "y": 0.46875
+      },
+      {
+        "x": 0.03125,
+        "y": 0.5
+      },
+      {
+        "x": 0.0625,
+        "y": 0.5
+      },
+      {
+        "x": 0.0625,
+        "y": 0.625
+      },
+      {
+        "x": 0.09375,
+        "y": 0.625
+      },
+      {
+        "x": 0.09375,
+        "y": 0.65625
+      },
+      {
+        "x": 0.125,
+        "y": 0.65625
+      },
+      {
+        "x": 0.125,
+        "y": 0.78125
+      },
+      {
+        "x": 0.3125,
+        "y": 0.78125
+      },
+      {
+        "x": 0.3125,
+        "y": 0.875
+      },
+      {
+        "x": 0.34375,
+        "y": 0.875
+      },
+      {
+        "x": 0.34375,
+        "y": 0.90625
+      },
+      {
+        "x": 0.46875,
+        "y": 0.90625
+      },
+      {
+        "x": 0.46875,
+        "y": 0.9375
+      },
+      {
+        "x": 0.53125,
+        "y": 0.9375
+      },
+      {
+        "x": 0.53125,
+        "y": 0.96875
+      },
+      {
+        "x": 0.5625,
+        "y": 0.96875
+      },
+      {
+        "x": 0.5625,
+        "y": 1.0
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "Precision\u2013recall": [
+      {
+        "x": 1.0,
+        "y": 0.5
+      },
+      {
+        "x": 1.0,
+        "y": 0.50794
+      },
+      {
+        "x": 1.0,
+        "y": 0.51613
+      },
+      {
+        "x": 1.0,
+        "y": 0.52459
+      },
+      {
+        "x": 1.0,
+        "y": 0.53333
+      },
+      {
+        "x": 1.0,
+        "y": 0.54237
+      },
+      {
+        "x": 1.0,
+        "y": 0.55172
+      },
+      {
+        "x": 1.0,
+        "y": 0.5614
+      },
+      {
+        "x": 1.0,
+        "y": 0.57143
+      },
+      {
+        "x": 1.0,
+        "y": 0.58182
+      },
+      {
+        "x": 1.0,
+        "y": 0.59259
+      },
+      {
+        "x": 1.0,
+        "y": 0.60377
+      },
+      {
+        "x": 1.0,
+        "y": 0.61538
+      },
+      {
+        "x": 1.0,
+        "y": 0.62745
+      },
+      {
+        "x": 1.0,
+        "y": 0.64
+      },
+      {
+        "x": 0.96875,
+        "y": 0.63265
+      },
+      {
+        "x": 0.96875,
+        "y": 0.64583
+      },
+      {
+        "x": 0.9375,
+        "y": 0.6383
+      },
+      {
+        "x": 0.9375,
+        "y": 0.65217
+      },
+      {
+        "x": 0.9375,
+        "y": 0.66667
+      },
+      {
+        "x": 0.90625,
+        "y": 0.65909
+      },
+      {
+        "x": 0.90625,
+        "y": 0.67442
+      },
+      {
+        "x": 0.90625,
+        "y": 0.69048
+      },
+      {
+        "x": 0.90625,
+        "y": 0.70732
+      },
+      {
+        "x": 0.90625,
+        "y": 0.725
+      },
+      {
+        "x": 0.875,
+        "y": 0.71795
+      },
+      {
+        "x": 0.875,
+        "y": 0.73684
+      },
+      {
+        "x": 0.84375,
+        "y": 0.72973
+      },
+      {
+        "x": 0.8125,
+        "y": 0.72222
+      },
+      {
+        "x": 0.78125,
+        "y": 0.71429
+      },
+      {
+        "x": 0.78125,
+        "y": 0.73529
+      },
+      {
+        "x": 0.78125,
+        "y": 0.75758
+      },
+      {
+        "x": 0.78125,
+        "y": 0.78125
+      },
+      {
+        "x": 0.78125,
+        "y": 0.80645
+      },
+      {
+        "x": 0.78125,
+        "y": 0.83333
+      },
+      {
+        "x": 0.78125,
+        "y": 0.86207
+      },
+      {
+        "x": 0.75,
+        "y": 0.85714
+      },
+      {
+        "x": 0.71875,
+        "y": 0.85185
+      },
+      {
+        "x": 0.6875,
+        "y": 0.84615
+      },
+      {
+        "x": 0.65625,
+        "y": 0.84
+      },
+      {
+        "x": 0.65625,
+        "y": 0.875
+      },
+      {
+        "x": 0.625,
+        "y": 0.86957
+      },
+      {
+        "x": 0.625,
+        "y": 0.90909
+      },
+      {
+        "x": 0.59375,
+        "y": 0.90476
+      },
+      {
+        "x": 0.5625,
+        "y": 0.9
+      },
+      {
+        "x": 0.53125,
+        "y": 0.89474
+      },
+      {
+        "x": 0.5,
+        "y": 0.88889
+      },
+      {
+        "x": 0.5,
+        "y": 0.94118
+      },
+      {
+        "x": 0.46875,
+        "y": 0.9375
+      },
+      {
+        "x": 0.46875,
+        "y": 1.0
+      },
+      {
+        "x": 0.4375,
+        "y": 1.0
+      },
+      {
+        "x": 0.40625,
+        "y": 1.0
+      },
+      {
+        "x": 0.375,
+        "y": 1.0
+      },
+      {
+        "x": 0.34375,
+        "y": 1.0
+      },
+      {
+        "x": 0.3125,
+        "y": 1.0
+      },
+      {
+        "x": 0.28125,
+        "y": 1.0
+      },
+      {
+        "x": 0.25,
+        "y": 1.0
+      },
+      {
+        "x": 0.21875,
+        "y": 1.0
+      },
+      {
+        "x": 0.1875,
+        "y": 1.0
+      },
+      {
+        "x": 0.15625,
+        "y": 1.0
+      },
+      {
+        "x": 0.125,
+        "y": 1.0
+      },
+      {
+        "x": 0.09375,
+        "y": 1.0
+      },
+      {
+        "x": 0.0625,
+        "y": 1.0
+      },
+      {
+        "x": 0.03125,
+        "y": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "Calibration": [
+      {
+        "x": 0.48972,
+        "y": 0.0
+      },
+      {
+        "x": 0.54203,
+        "y": 0.57143
+      },
+      {
+        "x": 0.60195,
+        "y": 1.0
+      }
+    ]
+  },
+  "title": "Held-out test \u00b7 cnn",
+  "model": "cnn 6b57a7b3dd",
+  "groups": {
+    "dataset / ASVspoof19LA sample": {
+      "n": 64,
+      "Accuracy": 0.75,
+      "Precision": 0.7352941176470589,
+      "Recall": 0.78125,
+      "F1": 0.7575757575757576,
+      "FPR": 0.28125,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.75,
+      "ROC_AUC": 0.8837890625,
+      "EER": 0.21875
+    },
+    "language / English": {
+      "n": 64,
+      "Accuracy": 0.75,
+      "Precision": 0.7352941176470589,
+      "Recall": 0.78125,
+      "F1": 0.7575757575757576,
+      "FPR": 0.28125,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.75,
+      "ROC_AUC": 0.8837890625,
+      "EER": 0.21875
+    },
+    "generator / -": {
+      "n": 32,
+      "Accuracy": 0.71875,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 0.28125,
+      "FNR": null,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A07": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A08": {
+      "n": 5,
+      "Accuracy": 0.8,
+      "Precision": 1.0,
+      "Recall": 0.8,
+      "F1": 0.8888888888888888,
+      "FPR": null,
+      "FNR": 0.2,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A09": {
+      "n": 4,
+      "Accuracy": 0.75,
+      "Precision": 1.0,
+      "Recall": 0.75,
+      "F1": 0.8571428571428571,
+      "FPR": null,
+      "FNR": 0.25,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A11": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A12": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A13": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A14": {
+      "n": 3,
+      "Accuracy": 0.6666666666666666,
+      "Precision": 1.0,
+      "Recall": 0.6666666666666666,
+      "F1": 0.8,
+      "FPR": null,
+      "FNR": 0.3333333333333333,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A15": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A16": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A17": {
+      "n": 2,
+      "Accuracy": 0.5,
+      "Precision": 1.0,
+      "Recall": 0.5,
+      "F1": 0.6666666666666666,
+      "FPR": null,
+      "FNR": 0.5,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A18": {
+      "n": 4,
+      "Accuracy": 0.25,
+      "Precision": 1.0,
+      "Recall": 0.25,
+      "F1": 0.4,
+      "FPR": null,
+      "FNR": 0.75,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator / A19": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "device / unknown": {
+      "n": 64,
+      "Accuracy": 0.75,
+      "Precision": 0.7352941176470589,
+      "Recall": 0.78125,
+      "F1": 0.7575757575757576,
+      "FPR": 0.28125,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.75,
+      "ROC_AUC": 0.8837890625,
+      "EER": 0.21875
+    },
+    "condition / original": {
+      "n": 64,
+      "Accuracy": 0.75,
+      "Precision": 0.7352941176470589,
+      "Recall": 0.78125,
+      "F1": 0.7575757575757576,
+      "FPR": 0.28125,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.75,
+      "ROC_AUC": 0.8837890625,
+      "EER": 0.21875
+    },
+    "length / medium": {
+      "n": 40,
+      "Accuracy": 0.7,
+      "Precision": 0.6538461538461539,
+      "Recall": 0.85,
+      "F1": 0.7391304347826086,
+      "FPR": 0.45,
+      "FNR": 0.15,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.7,
+      "ROC_AUC": 0.8975,
+      "EER": 0.2
+    },
+    "length / short": {
+      "n": 24,
+      "Accuracy": 0.8333333333333334,
+      "Precision": 1.0,
+      "Recall": 0.6666666666666666,
+      "F1": 0.8,
+      "FPR": 0.0,
+      "FNR": 0.3333333333333333,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.8333333333333333,
+      "ROC_AUC": 0.9375,
+      "EER": 0.08333333333333333
+    },
+    "speaker_status / unseen": {
+      "n": 64,
+      "Accuracy": 0.75,
+      "Precision": 0.7352941176470589,
+      "Recall": 0.78125,
+      "F1": 0.7575757575757576,
+      "FPR": 0.28125,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null,
+      "BalancedAccuracy": 0.75,
+      "ROC_AUC": 0.8837890625,
+      "EER": 0.21875
+    },
+    "generator_status / human": {
+      "n": 32,
+      "Accuracy": 0.71875,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 0.28125,
+      "FNR": null,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    },
+    "generator_status / unseen": {
+      "n": 32,
+      "Accuracy": 0.78125,
+      "Precision": 1.0,
+      "Recall": 0.78125,
+      "F1": 0.8771929824561403,
+      "FPR": null,
+      "FNR": 0.21875,
+      "Coverage": 0.0,
+      "SelectiveAccuracy": null
+    }
+  },
+  "note": "ASVspoof19LA sample \u00b7 0 excluded by quality checks. Window calibration and threshold fitted on validation data."
+}

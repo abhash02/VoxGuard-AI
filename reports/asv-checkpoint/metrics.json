@@ -1,0 +1,420 @@
+{
+  "n": 64,
+  "threshold": 0.5,
+  "margin": 0.15,
+  "values": {
+    "Accuracy": 1.0,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1": 1.0,
+    "FPR": 0.0,
+    "FNR": 0.0,
+    "Coverage": 1.0,
+    "SelectiveAccuracy": 1.0,
+    "BalancedAccuracy": 1.0,
+    "ROC_AUC": 1.0,
+    "EER": 0.0
+  },
+  "matrix": [
+    [
+      32,
+      0
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "curves": {
+    "ROC": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.15625
+      },
+      {
+        "x": 0.0,
+        "y": 0.1875
+      },
+      {
+        "x": 0.0,
+        "y": 0.28125
+      },
+      {
+        "x": 0.0,
+        "y": 0.34375
+      },
+      {
+        "x": 0.0,
+        "y": 0.4375
+      },
+      {
+        "x": 0.0,
+        "y": 0.5
+      },
+      {
+        "x": 0.0,
+        "y": 0.5625
+      },
+      {
+        "x": 0.0,
+        "y": 0.65625
+      },
+      {
+        "x": 0.0,
+        "y": 0.78125
+      },
+      {
+        "x": 0.0,
+        "y": 0.875
+      },
+      {
+        "x": 0.0,
+        "y": 0.9375
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      },
+      {
+        "x": 0.03125,
+        "y": 1.0
+      },
+      {
+        "x": 0.15625,
+        "y": 1.0
+      },
+      {
+        "x": 0.1875,
+        "y": 1.0
+      },
+      {
+        "x": 0.34375,
+        "y": 1.0
+      },
+      {
+        "x": 0.40625,
+        "y": 1.0
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "Precision\u2013recall": [
+      {
+        "x": 1.0,
+        "y": 0.5
+      },
+      {
+        "x": 1.0,
+        "y": 0.71111
+      },
+      {
+        "x": 1.0,
+        "y": 0.74419
+      },
+      {
+        "x": 1.0,
+        "y": 0.84211
+      },
+      {
+        "x": 1.0,
+        "y": 0.86486
+      },
+      {
+        "x": 1.0,
+        "y": 0.9697
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      },
+      {
+        "x": 0.96875,
+        "y": 1.0
+      },
+      {
+        "x": 0.9375,
+        "y": 1.0
+      },
+      {
+        "x": 0.875,
+        "y": 1.0
+      },
+      {
+        "x": 0.84375,
+        "y": 1.0
+      },
+      {
+        "x": 0.8125,
+        "y": 1.0
+      },
+      {
+        "x": 0.78125,
+        "y": 1.0
+      },
+      {
+        "x": 0.65625,
+        "y": 1.0
+      },
+      {
+        "x": 0.5625,
+        "y": 1.0
+      },
+      {
+        "x": 0.5,
+        "y": 1.0
+      },
+      {
+        "x": 0.46875,
+        "y": 1.0
+      },
+      {
+        "x": 0.4375,
+        "y": 1.0
+      },
+      {
+        "x": 0.34375,
+        "y": 1.0
+      },
+      {
+        "x": 0.3125,
+        "y": 1.0
+      },
+      {
+        "x": 0.28125,
+        "y": 1.0
+      },
+      {
+        "x": 0.1875,
+        "y": 1.0
+      },
+      {
+        "x": 0.15625,
+        "y": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "Calibration": [
+      {
+        "x": 2e-05,
+        "y": 0.0
+      },
+      {
+        "x": 0.99997,
+        "y": 1.0
+      }
+    ]
+  },
+  "title": "ASVspoof LA sample \u00b7 pretrained",
+  "model": "Wav2Vec2 e4d9874b49",
+  "note": "Same sampled LA evaluation files. Unknown overlap with upstream training. Uncalibrated score.",
+  "groups": {
+    "dataset / ASVspoof19LA sample": {
+      "n": 64,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0,
+      "BalancedAccuracy": 1.0,
+      "ROC_AUC": 1.0,
+      "EER": 0.0
+    },
+    "language / English": {
+      "n": 64,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0,
+      "BalancedAccuracy": 1.0,
+      "ROC_AUC": 1.0,
+      "EER": 0.0
+    },
+    "generator / -": {
+      "n": 32,
+      "Accuracy": 1.0,
+      "Precision": 0.0,
+      "Recall": null,
+      "F1": 0.0,
+      "FPR": 0.0,
+      "FNR": null,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A07": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A08": {
+      "n": 5,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A09": {
+      "n": 4,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A11": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A12": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A13": {
+      "n": 1,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A14": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A15": {
+      "n": 3,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A16": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A17": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A18": {
+      "n": 4,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "generator / A19": {
+      "n": 2,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": null,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0
+    },
+    "device / unknown": {
+      "n": 64,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0,
+      "BalancedAccuracy": 1.0,
+      "ROC_AUC": 1.0,
+      "EER": 0.0
+    },
+    "condition / original": {
+      "n": 64,
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0,
+      "FPR": 0.0,
+      "FNR": 0.0,
+      "Coverage": 1.0,
+      "SelectiveAccuracy": 1.0,
+      "BalancedAccuracy": 1.0,
+      "ROC_AUC": 1.0,
+      "EER": 0.0
+    }
+  }
+}
