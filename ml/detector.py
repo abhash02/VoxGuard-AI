@@ -38,6 +38,10 @@ class Detector:
         with self.lock:
             if not self.loaded:
                 try:
+                    if self.name == "wav2vec2" and os.getenv("RENDER") == "true":
+                        self._onnx()
+                        self.loaded = True
+                        return self
                     import torch
 
                     torch.set_num_threads(int(os.getenv("VOX_THREADS", "4")))
@@ -54,6 +58,31 @@ class Detector:
                     logging.exception("Could not initialize local model")
                 self.loaded = True
         return self
+
+    def _onnx(self):
+        import onnxruntime as ort
+
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 1
+        options.inter_op_num_threads = 1
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+        options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        options.add_session_config_entry("session.disable_prepacking", "1")
+        session = ort.InferenceSession(
+            str(MODEL / "model.int8.onnx"), sess_options=options,
+            providers=["CPUExecutionProvider"],
+        )
+
+        def predict(wave):
+            wave = np.asarray(wave, dtype=np.float32)
+            x = ((wave - wave.mean()) / np.sqrt(wave.var() + 1e-7))[None, :]
+            logits = session.run(["logits"], {"input_values": x})[0][0]
+            probabilities = np.exp(logits - logits.max())
+            return float(probabilities[0] / probabilities.sum())
+
+        self.predict = predict
+        self.version = REV[:10] + "-int8"
 
     def _pretrained(self):
         import torch
