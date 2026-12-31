@@ -7,6 +7,8 @@ import logging
 import os
 from collections import Counter
 from contextlib import asynccontextmanager
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -18,10 +20,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import JSON, Column, MetaData, String, Table, create_engine, delete, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.concurrency import run_in_threadpool
 
 load_dotenv()
 from ml.audio import LIMIT, MAX_BYTES, InvalidAudio
 from ml.detector import FAKE, POOR, REAL, UNKNOWN, engine
+from ml.runtime_memory import HOSTED, release_hosted_memory
 
 from .report import report
 from .service import analyze
@@ -75,9 +79,18 @@ class Result(Summary):
 async def lifespan(app):
     metadata.create_all(db)
     app.state.slot = asyncio.Lock()
-    await asyncio.to_thread(engine.load)
-    yield
-    db.dispose()
+    app.state.analysis_executor = ThreadPoolExecutor(max_workers=1) if HOSTED else None
+    try:
+        if HOSTED:
+            await asyncio.get_running_loop().run_in_executor(app.state.analysis_executor, engine.load)
+            release_hosted_memory(collect=True)
+        else:
+            await asyncio.to_thread(engine.load)
+        yield
+    finally:
+        if app.state.analysis_executor is not None:
+            app.state.analysis_executor.shutdown(wait=True)
+        db.dispose()
 
 
 app = FastAPI(title="VoxGuard AI", version="1.0", lifespan=lifespan)
@@ -109,7 +122,11 @@ async def limits(request: Request, call_next):
         if request.app.state.slot.locked():
             return JSONResponse({"detail": "Another analysis is running. Retry shortly."}, 429)
         async with request.app.state.slot:
-            return await call_next(request)
+            try:
+                return await call_next(request)
+            finally:
+                if HOSTED:
+                    release_hosted_memory(collect=True)
     return await call_next(request)
 
 
@@ -173,16 +190,32 @@ def process(files, save, explain):
     return results
 
 
+def process_hosted(files, save, explain):
+    release_hosted_memory(collect=True)
+    try:
+        return process(files, save, explain)
+    finally:
+        release_hosted_memory(collect=True)
+
+
+async def run_analysis(files, save, explain):
+    if HOSTED:
+        return await asyncio.get_running_loop().run_in_executor(
+            app.state.analysis_executor, partial(process_hosted, files, save, explain)
+        )
+    return await run_in_threadpool(process, files, save, explain)
+
+
 @app.post("/api/analyze")
-def detect(file: UploadFile, save: bool = True, explain: bool = True) -> Result:
-    return process([file], save, explain)[0]
+async def detect(file: UploadFile, save: bool = True, explain: bool = True) -> Result:
+    return (await run_analysis([file], save, explain))[0]
 
 
 @app.post("/api/compare")
-def compare(
+async def compare(
     file: UploadFile, other: UploadFile, save: bool = True, explain: bool = True
 ) -> list[Result]:
-    return process([file, other], save, explain)
+    return await run_analysis([file, other], save, explain)
 
 
 @app.get("/api/history")

@@ -7,6 +7,7 @@ import numpy as np
 
 from ml.audio import SR, activity, unpack, visual, windows
 from ml.detector import POOR, UNKNOWN, decide, engine
+from ml.runtime_memory import release_hosted_memory
 
 
 def analyze(filename, data, explain=True):
@@ -23,6 +24,7 @@ def analyze(filename, data, explain=True):
     if not quality["issues"] and engine.predict:
         for i, chunk in windows(wave, flags):
             value = engine.score(chunk)
+            release_hosted_memory()
             segments.append(
                 dict(
                     start=round(i / SR, 4),
@@ -47,6 +49,7 @@ def analyze(filename, data, explain=True):
         else:
             quality["issues"].append("Speech too fragmented to score")
             prediction = POOR
+    release_hosted_memory(collect=True)
     plots = visual(wave, flags)
     return dict(
         id=str(uuid4()),
