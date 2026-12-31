@@ -143,6 +143,7 @@ function App() {
   const [files, pick] = useState<(File | undefined)[]>([]),
     [results, show] = useState<Result[]>([]),
     [progress, setProgress] = useState(-1);
+  const [waitSeconds, setWaitSeconds] = useState(0);
   const busy = progress >= 0,
     compare = page === "compare",
     record = page === "record",
@@ -208,6 +209,12 @@ function App() {
       return () => clearTimeout(t);
     }
   }, [toast]);
+  useEffect(() => {
+    if (!busy) { setWaitSeconds(0); return; }
+    const started = Date.now();
+    const timer = setInterval(() => setWaitSeconds(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [busy]);
   async function submit() {
     const audio = files.filter((f): f is File => !!f);
     if (busy || audio.length !== (compare ? 2 : 1)) return;
@@ -453,7 +460,7 @@ function App() {
             <p>
               {progress < 100
                 ? "Sending audio to the server"
-                : "Checking signal quality and processing audio on the server."}
+                : "Processing audio on the server. " + waitSeconds + "s elapsed. Longer recordings may take a few minutes."}
             </p>
           </section>
         </div>

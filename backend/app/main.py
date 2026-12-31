@@ -5,17 +5,20 @@ import io
 import json
 import logging
 import os
+import secrets
+import tempfile
 from collections import Counter
 from contextlib import asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from uuid import uuid4
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Request, UploadFile
+from fastapi import FastAPI, HTTPException, Request, UploadFile, Header
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import JSON, Column, MetaData, String, Table, create_engine, delete, select
@@ -79,6 +82,9 @@ class Result(Summary):
 async def lifespan(app):
     metadata.create_all(db)
     app.state.slot = asyncio.Lock()
+    app.state.active_job = None
+    app.state.jobs = {}
+    app.state.job_task = None
     app.state.analysis_executor = ThreadPoolExecutor(max_workers=1) if HOSTED else None
     try:
         if HOSTED:
@@ -88,6 +94,10 @@ async def lifespan(app):
             await asyncio.to_thread(engine.load)
         yield
     finally:
+        if app.state.job_task is not None:
+            await app.state.job_task
+        for job in app.state.jobs.values():
+            job["directory"].cleanup()
         if app.state.analysis_executor is not None:
             app.state.analysis_executor.shutdown(wait=True)
         db.dispose()
@@ -99,7 +109,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-Vox-Job-Token"],
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", "voxguard-ai-6hbj.onrender.com"])
 
@@ -112,14 +122,14 @@ async def limits(request: Request, call_next):
             return JSONResponse({"detail": "Untrusted origin"}, 403)
     if request.method == "POST":
         size = request.headers.get("content-length", "")
-        count = 2 if request.url.path == "/api/compare" else 1
+        count = 2 if request.url.path in ("/api/compare", "/api/jobs") else 1
         if (
             not size.isdigit()
             or int(size) > count * MAX_BYTES + 65536
             or "transfer-encoding" in request.headers
         ):
             return JSONResponse({"detail": "Missing or excessive upload size."}, 413)
-        if request.app.state.slot.locked():
+        if request.app.state.slot.locked() or request.app.state.active_job is not None:
             return JSONResponse({"detail": "Another analysis is running. Retry shortly."}, 429)
         async with request.app.state.slot:
             try:
@@ -216,6 +226,100 @@ async def compare(
     file: UploadFile, other: UploadFile, save: bool = True, explain: bool = True
 ) -> list[Result]:
     return await run_analysis([file, other], save, explain)
+
+
+# A single bounded in-process job; no retained audio or permanent private results.
+JOB_HEADERS = {"Cache-Control": "private, no-store"}
+JOB_RETENTION_SECONDS = 900
+MAX_COMPLETED_JOBS = 4
+
+
+def forget_job(key):
+    job = app.state.jobs.get(key)
+    if job is not None and job["state"] in ("done", "failed"):
+        app.state.jobs.pop(key, None)
+        job["directory"].cleanup()
+
+
+async def complete_job(key, job, entries, save, explain):
+    files = []
+    try:
+        job["state"] = "running"
+        for path, name in entries:
+            files.append(UploadFile(file=path.open("rb"), filename=name))
+        results = await run_analysis(files, save, explain)
+        payload = {"state": "done", "result": [Result(**r).model_dump() for r in results]}
+        job["result"].write_text(json.dumps(payload, allow_nan=False), encoding="utf-8")
+        del payload, results
+        job["state"] = "done"
+    except (InvalidAudio, HTTPException) as exc:
+        job["error"] = str(exc) if isinstance(exc, InvalidAudio) else str(exc.detail)
+        job["state"] = "failed"
+    except Exception:
+        logging.exception("Background analysis failed")
+        job["error"] = "Processing failed. Check server dependencies or try another recording."
+        job["state"] = "failed"
+    finally:
+        for file in files:
+            file.file.close()
+        for path, _ in entries:
+            path.unlink(missing_ok=True)
+        app.state.active_job = None
+        release_hosted_memory(collect=True)
+        asyncio.get_running_loop().call_later(JOB_RETENTION_SECONDS, forget_job, key)
+
+
+@app.post("/api/jobs", status_code=202)
+async def start_job(file: UploadFile, other: UploadFile | None = None, save: bool = True, explain: bool = False):
+    if not HOSTED:
+        raise HTTPException(404, "Background analysis is available on hosted VoxGuard only.")
+    if explain:
+        raise HTTPException(400, "Hosted analysis requires occlusion sensitivity off in Settings.")
+    if app.state.active_job is not None:
+        raise HTTPException(429, "Another analysis is running. Retry shortly.")
+    # Keep a bounded number of recent outputs on private temporary disk, not RAM.
+    completed = [key for key, j in app.state.jobs.items() if j["state"] in ("done", "failed")]
+    for key in completed[:-MAX_COMPLETED_JOBS + 1]:
+        forget_job(key)
+    key = uuid4().hex
+    token = secrets.token_urlsafe(32)
+    directory = tempfile.TemporaryDirectory(prefix="voxguard-job-")
+    app.state.active_job = key
+    entries = []
+    try:
+        for i, upload in enumerate([file] if other is None else [file, other]):
+            path = Path(directory.name) / f"upload-{i}.bin"
+            total = 0
+            with path.open("wb") as target:
+                while chunk := await upload.read(1024 * 1024):
+                    total += len(chunk)
+                    if total > MAX_BYTES:
+                        raise HTTPException(413, "File too large")
+                    target.write(chunk)
+            entries.append((path, upload.filename or ""))
+            await upload.close()
+        job = {"token": token, "state": "queued", "directory": directory,
+               "result": Path(directory.name) / "result.json", "error": ""}
+        app.state.jobs[key] = job
+        app.state.job_task = asyncio.create_task(complete_job(key, job, entries, save, explain))
+        return JSONResponse({"job_id": key, "token": token, "state": "queued"}, 202, headers=JOB_HEADERS)
+    except BaseException:
+        app.state.active_job = None
+        app.state.jobs.pop(key, None)
+        directory.cleanup()
+        raise
+
+
+@app.get("/api/jobs/{key}")
+async def job_status(key: str, x_vox_job_token: str = Header(default="")):
+    job = app.state.jobs.get(key)
+    if job is None or not secrets.compare_digest(job["token"], x_vox_job_token):
+        return JSONResponse({"detail": "Analysis expired or server restarted. Please upload again."}, 404, headers=JOB_HEADERS)
+    if job["state"] == "done":
+        return FileResponse(job["result"], media_type="application/json", headers=JOB_HEADERS)
+    if job["state"] == "failed":
+        return JSONResponse({"state": "failed", "detail": job["error"]}, headers=JOB_HEADERS)
+    return JSONResponse({"state": job["state"]}, headers=JOB_HEADERS)
 
 
 @app.get("/api/history")

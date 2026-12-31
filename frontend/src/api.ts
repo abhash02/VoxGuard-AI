@@ -93,6 +93,31 @@ export async function api<T>(url: string, method = "GET"): Promise<T> {
   if (!r.ok) throw Error((await r.json()).detail || "Request failed");
   return r.json();
 }
+type AnalysisJob = { job_id: string; token: string };
+type JobStatus = { state: "queued" | "running" | "done" | "failed"; result?: Result[]; detail?: string };
+
+async function waitForAnalysis(job: AnalysisJob): Promise<Result[]> {
+  const deadline = Date.now() + 15 * 60 * 1000;
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    let response: Response;
+    try {
+      response = await fetch("/api/jobs/" + encodeURIComponent(job.job_id), {
+        headers: { "X-Vox-Job-Token": job.token }, cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch {
+      continue; // A temporary network interruption does not resubmit the job.
+    }
+    if (response.status >= 500) continue;
+    const data: JobStatus = await response.json();
+    if (!response.ok) throw Error(data.detail || "Analysis is unavailable.");
+    if (data.state === "failed") throw Error(data.detail || "Analysis failed.");
+    if (data.state === "done" && data.result) return data.result;
+  }
+  throw Error("Analysis is taking longer than expected. Wait a little before trying again.");
+}
+
 export function upload(
   files: File[],
   save: boolean,
@@ -100,31 +125,32 @@ export function upload(
   onProgress: (n: number) => void,
 ) {
   return new Promise<Result[]>((resolve, reject) => {
-    const req = new XMLHttpRequest(),
-      body = new FormData();
-    files.forEach((f, i) => body.append(i ? "other" : "file", f));
-    req.open(
-      "POST",
-      "/api/" +
-        (files.length > 1 ? "compare" : "analyze") +
-        "?save=" +
-        save +
-        "&explain=" +
-        explain,
-    );
-    req.upload.onprogress = (e) => {
-      if (e.lengthComputable)
-        onProgress(Math.round((100 * e.loaded) / e.total));
+    const send = (background: boolean) => {
+      const req = new XMLHttpRequest(), body = new FormData();
+      files.forEach((f, i) => body.append(i ? "other" : "file", f));
+      const endpoint = background ? "jobs" : files.length > 1 ? "compare" : "analyze";
+      req.open("POST", "/api/" + endpoint + "?save=" + save + "&explain=" + explain);
+      req.upload.onprogress = (e) => {
+        if (e.lengthComputable) onProgress(Math.round((100 * e.loaded) / e.total));
+      };
+      req.timeout = 120000;
+      req.ontimeout = () => reject(Error("Analysis timed out. The server may still be processing; wait before retrying."));
+      req.responseType = "json";
+      req.onerror = () => reject(Error("Connection lost. Check the server and try again."));
+      req.onload = () => {
+        if (background && req.status === 202 && req.response?.job_id && req.response?.token) {
+          onProgress(100);
+          waitForAnalysis(req.response).then(resolve, reject);
+        } else if (background && (req.status === 404 || req.status === 405)) {
+          send(false); // Local or older backend keeps its original synchronous API.
+        } else if (req.status === 200) {
+          resolve([req.response].flat());
+        } else {
+          reject(Error(req.response?.detail || "Analysis failed."));
+        }
+      };
+      req.send(body);
     };
-    req.timeout = 120000;
-    req.ontimeout = () => reject(Error('Analysis timed out. The server may still be processing; wait before retrying or use a shorter clip.'));
-    req.responseType = "json";
-    req.onerror = () =>
-      reject(Error("Connection lost. Check the server and try again."));
-    req.onload = () =>
-      req.status === 200
-        ? resolve([req.response].flat())
-        : reject(Error(req.response?.detail || "Analysis failed."));
-    req.send(body);
+    send(true);
   });
 }
