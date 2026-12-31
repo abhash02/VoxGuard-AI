@@ -62,8 +62,9 @@ class Detector:
         if digest(MODEL / "model.safetensors") != DIGEST:
             raise ValueError("Unexpected checkpoint")
         extract = Wav2Vec2FeatureExtractor.from_pretrained(str(MODEL), local_files_only=True)
+        dtype = torch.float16 if os.getenv("RENDER") == "true" else torch.float32
         model, info = Wav2Vec2ForSequenceClassification.from_pretrained(
-            str(MODEL), local_files_only=True, use_safetensors=True, output_loading_info=True
+            str(MODEL), local_files_only=True, use_safetensors=True, output_loading_info=True, dtype=dtype
         )
         if (
             model.config.id2label != {0: "fake", 1: "real"}
@@ -77,8 +78,8 @@ class Detector:
 
         @torch.inference_mode()
         def predict(wave):
-            x = extract(wave, sampling_rate=16000, return_tensors="pt").input_values
-            return float(model(x).logits.softmax(-1)[0, 0])
+            x = extract(wave, sampling_rate=16000, return_tensors="pt").input_values.to(dtype=dtype)
+            return float(model(x).logits.float().softmax(-1)[0, 0])
 
         self.predict = predict
 

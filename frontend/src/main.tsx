@@ -136,7 +136,7 @@ function App() {
     page = pages.includes(page0) ? page0 : "analyze";
   const [prefs, update] = useState<Record<string, boolean>>(() =>
     JSON.parse(
-      localStorage.voxPrefs || '{"save":true,"explain":true,"light":false}',
+      localStorage.voxPrefs || '{"save":true,"explain":false,"light":false}',
     ),
   );
   const [limits, limit] = useState({ max_bytes: 33554432, max_seconds: 300 });

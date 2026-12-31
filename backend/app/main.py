@@ -142,6 +142,8 @@ def models() -> list[Status]:
 
 
 def process(files, save, explain):
+    if explain and os.getenv('RENDER') == 'true':
+              raise HTTPException(400, 'Hosted analysis requires occlusion sensitivity off in Settings.')
     results = []
     for f in files:
         try:
