@@ -106,7 +106,7 @@ function Ribbon({ side }: { side: string }) {
           opacity={0.45 - i / 220}
           cx={(i * 17) % 340}
           cy={24 + ((i * i * 17) % 196)}
-          r={i % 4 === 0 ? 1.5 : 0.85}
+          r={i % 4 === 0 ? 2.2 : 1.25}
         />
       ))}
     </svg>
