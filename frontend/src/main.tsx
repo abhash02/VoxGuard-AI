@@ -310,7 +310,7 @@ function App() {
         )}
         {offline && (
           <section className="red">
-            Cannot connect to VoxGuard. Start the local server with start.bat.
+            Cannot connect to VoxGuard. Check the server and try again.
           </section>
         )}
         {model?.message && <section className="amber">{model.message}</section>}
@@ -451,8 +451,8 @@ function App() {
             </h2>
             <p>
               {progress < 100
-                ? "Sending to your local server"
-                : "Checking signal quality and processing audio windows locally."}
+                ? "Sending audio to the server"
+                : "Checking signal quality and processing audio on the server."}
             </p>
           </section>
         </div>

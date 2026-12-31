@@ -189,7 +189,7 @@ export function Dashboard({
       <section className="row wrap">
         <div className="grow">
           <h3>{stats.total} saved analyses</h3>
-          <small>Local model {ready ? "online" : "unavailable"}</small>
+          <small>Model {ready ? "online" : "unavailable"}</small>
         </div>
         <a className="primary" href="#analyze">
           <Upload />
