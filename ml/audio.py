@@ -23,7 +23,7 @@ FORMATS = {
     "webm": ("webm",),
 }
 MAX_BYTES = int(os.getenv("VOX_MAX_MB", "32")) * 1024**2
-LIMIT = int(os.getenv("VOX_SECONDS", "4" if os.getenv("RENDER") == "true" else "300"))
+LIMIT = int(os.getenv("VOX_SECONDS", "300"))
 PREFIX = [
     "-v",
     "error",

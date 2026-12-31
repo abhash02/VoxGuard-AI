@@ -88,7 +88,7 @@ app.add_middleware(
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Content-Type"],
 )
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", "voxguard-ai-6hbj.onrender.com"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
 @app.middleware("http")
@@ -142,8 +142,6 @@ def models() -> list[Status]:
 
 
 def process(files, save, explain):
-    if explain and os.getenv('RENDER') == 'true':
-              raise HTTPException(400, 'Hosted analysis requires occlusion sensitivity off in Settings.')
     results = []
     for f in files:
         try:

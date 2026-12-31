@@ -232,7 +232,7 @@ export function Local() {
   return (
     <div className="local row">
       <ShieldCheck />
-      Audio is sent to the server for analysis. Results may be saved.
+      Audio stays local. Raw files are discarded after analysis.
     </div>
   );
 }

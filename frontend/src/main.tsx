@@ -136,7 +136,7 @@ function App() {
     page = pages.includes(page0) ? page0 : "analyze";
   const [prefs, update] = useState<Record<string, boolean>>(() =>
     JSON.parse(
-      localStorage.voxPrefs || '{"save":true,"explain":false,"light":false}',
+      localStorage.voxPrefs || '{"save":true,"explain":true,"light":false}',
     ),
   );
   const [limits, limit] = useState({ max_bytes: 33554432, max_seconds: 300 });
@@ -203,7 +203,7 @@ function App() {
     };
   }, [url]);
   useEffect(() => {
-    if (toast && !toast.startsWith('Analysis error: ')) {
+    if (toast) {
       const t = setTimeout(() => notify(""), 4500);
       return () => clearTimeout(t);
     }
@@ -211,7 +211,6 @@ function App() {
   async function submit() {
     const audio = files.filter((f): f is File => !!f);
     if (busy || audio.length !== (compare ? 2 : 1)) return;
-    notify('');
     setProgress(0);
     try {
       const data = await upload(audio, prefs.save, prefs.explain, setProgress);
@@ -219,7 +218,7 @@ function App() {
       show(data);
       go("results");
     } catch (e) {
-      notify('Analysis error: ' + (e as Error).message);
+      notify((e as Error).message);
     } finally {
       setProgress(-1);
     }
@@ -311,7 +310,7 @@ function App() {
         )}
         {offline && (
           <section className="red">
-            Cannot connect to VoxGuard. Check the server and try again.
+            Cannot connect to VoxGuard. Start the local server with start.bat.
           </section>
         )}
         {model?.message && <section className="amber">{model.message}</section>}
@@ -452,8 +451,8 @@ function App() {
             </h2>
             <p>
               {progress < 100
-                ? "Sending audio to the server"
-                : "Checking signal quality and processing audio on the server."}
+                ? "Sending to your local server"
+                : "Checking signal quality and processing audio windows locally."}
             </p>
           </section>
         </div>
