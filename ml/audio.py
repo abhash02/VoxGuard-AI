@@ -23,7 +23,7 @@ FORMATS = {
     "webm": ("webm",),
 }
 MAX_BYTES = int(os.getenv("VOX_MAX_MB", "32")) * 1024**2
-LIMIT = int(os.getenv("VOX_SECONDS", "50" if os.getenv("RENDER") == "true" else "300"))
+LIMIT = int(os.getenv("VOX_SECONDS", "45" if os.getenv("RENDER") == "true" else "300"))
 PREFIX = [
     "-v",
     "error",
@@ -172,14 +172,38 @@ def pitch(frame):
     return round(SR / float(lag), 1) if ac[lag] > 0.35 * ac[0] else 0.0
 
 
+def hosted_mel_filter():
+    """Slaney-normalized 80-band mel filter, equivalent to librosa defaults."""
+    fft_hz = np.fft.rfftfreq(1024, 1 / SR)
+    logstep = np.log(6.4) / 27
+    max_mel = 15 + np.log((SR / 2) / 1000) / logstep
+    mel = np.linspace(0, max_mel, 82)
+    hz = mel * (200 / 3)
+    log_region = mel >= 15
+    hz[log_region] = 1000 * np.exp(logstep * (mel[log_region] - 15))
+    spacing = np.diff(hz)
+    ramps = hz[:, None] - fft_hz[None, :]
+    weights = np.maximum(
+        0, np.minimum(-ramps[:-2] / spacing[:-1, None],
+                      ramps[2:] / spacing[1:, None])
+    ).astype(np.float32)
+    weights *= (2 / (hz[2:] - hz[:-2]))[:, None]
+    return weights
+
+
 def visual(wave, flags):
-    import librosa
+    if os.getenv("RENDER") == "true":
+        mel_filter = hosted_mel_filter()
+    else:
+        import librosa
+
+        mel_filter = librosa.filters.mel(sr=SR, n_fft=1024, n_mels=80)
 
     # Bound visualization memory, even for long files.
     offsets = np.linspace(0, len(wave) - 1, min(720, 1 + len(wave) // 160), dtype=int)
     frames = np.lib.stride_tricks.sliding_window_view(np.pad(wave, (512, 512)), 1024)[offsets]
     mag = abs(np.fft.rfft(frames * np.hanning(1024), axis=1))
-    power = librosa.filters.mel(sr=SR, n_fft=1024, n_mels=80) @ (mag.T**2)
+    power = mel_filter @ (mag.T**2)
     scale = np.clip(1 + (db(np.sqrt(power)) - db(max(np.sqrt(power.max()), 0.001))) / 75, 0, 1)
     palette = np.array(
         [
