@@ -116,9 +116,11 @@ export function upload(
       if (e.lengthComputable)
         onProgress(Math.round((100 * e.loaded) / e.total));
     };
+    req.timeout = 120000;
+    req.ontimeout = () => reject(Error('Analysis timed out. The server may still be processing; wait before retrying or use a shorter clip.'));
     req.responseType = "json";
     req.onerror = () =>
-      reject(Error("Connection lost. Check the local backend."));
+      reject(Error("Connection lost. Check the server and try again."));
     req.onload = () =>
       req.status === 200
         ? resolve([req.response].flat())
