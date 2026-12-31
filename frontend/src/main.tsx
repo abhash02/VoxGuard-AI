@@ -203,7 +203,7 @@ function App() {
     };
   }, [url]);
   useEffect(() => {
-    if (toast) {
+    if (toast && !toast.startsWith('Analysis error: ')) {
       const t = setTimeout(() => notify(""), 4500);
       return () => clearTimeout(t);
     }
@@ -211,6 +211,7 @@ function App() {
   async function submit() {
     const audio = files.filter((f): f is File => !!f);
     if (busy || audio.length !== (compare ? 2 : 1)) return;
+    notify('');
     setProgress(0);
     try {
       const data = await upload(audio, prefs.save, prefs.explain, setProgress);
@@ -218,7 +219,7 @@ function App() {
       show(data);
       go("results");
     } catch (e) {
-      notify((e as Error).message);
+      notify('Analysis error: ' + (e as Error).message);
     } finally {
       setProgress(-1);
     }
